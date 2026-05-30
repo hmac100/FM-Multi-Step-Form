@@ -1,0 +1,763 @@
+/* ==========================================================================
+   1. VARIABLES & RESETS
+   ========================================================================== */
+:root {
+  /* ### Primitive ### */
+  --Blue-950: hsl(213, 96%, 18%);
+  --Purple-600: hsl(243, 100%, 62%);
+  --Blue-300: hsl(228, 100%, 84%);
+  --Blue-200: hsl(206, 94%, 87%);
+  --Red-500: hsl(354, 84%, 57%);
+
+  /* ### Neutral ### */
+  --Grey-500: hsl(231, 11%, 63%);
+  --Purple-200: hsl(229, 24%, 87%);
+  --Blue-100: hsl(218, 100%, 97%);
+  --Blue-50: hsl(231, 100%, 99%);
+  --White: hsl(0, 100%, 100%);
+
+  /* ### Semantic ### */
+  --Body-Bg: var(--Blue-100);
+  --Next-Step-Btn: var(--Blue-950);
+  --Heading:var(--Blue-950);
+  --Next-Step-Btn-Hover:hsla(213, 96%, 18%, 0.65);
+  --Form-Bg: var(--White);
+  --Label-Title:var(--Blue-950);
+  --Input-Border:var(--Purple-200);
+  --Placeholder-Txt:var(--Grey-500);
+  --Select-Active:var(--Blue-100);
+  --Select-Active-Border:var(--Blue-950);
+  --Toggle-Container-Bg: var(--Blue-100);
+  --GoBack-Btn: var(--Grey-500);
+  --GoBack-Btn-Active: var(--Blue-950);
+  --Confirm-Btn:var(--Purple-600);
+  --Slider-Bg:var(--Blue-950);
+  --Checkbox-Bg:var(--Purple-600);
+  --Addon-Price:hsl(213, 61%, 26%);
+  --ChangeBtn-Active:var(--Purple-600);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. BASE HTML & TYPOGRAPHY
+   ========================================================================== */
+body {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 1rem;
+  background: var(--Body-Bg);
+}
+
+main {
+  min-height: 100vh;
+  padding-bottom: 6rem;
+}
+
+h1.form-title {
+  font-size: 1.5rem;
+  color: var(--Heading);
+}
+
+.step-description {
+  color: var(--Grey-500);
+  line-height: 1.5rem;
+  max-width: 350px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   3. UTILITIES
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  border: none;
+  margin: -1px;
+  padding: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+.addons-fieldset,
+.plans-fieldset {
+  border: none;    /* delete default browser border */
+  padding: 0;      /* delete default browser padding */
+  margin: 0;       /* delete default browser margin */ 
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invisible-bonus {
+  visibility: hidden;
+}
+
+.error-border {
+ outline: 1px solid var(--Red-500);  
+}
+
+@keyframes subtleFade {
+  0% { 
+    opacity: 0; 
+    transform: translateY(-2px); /* Barely noticeable, but forces the browser to render the frame */
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.error-msg {
+  color: var(--Red-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+.error-msg.show-error {
+  visibility: visible;
+  animation: subtleFade 0.6s ease-out forwards;
+}
+
+.label-header{
+  display: flex;
+  justify-content: space-between;
+}
+/* ==========================================================================
+   4. LAYOUT & SIDEBAR
+   ========================================================================== */
+.sidebar-img-container {
+  width: 100%;
+  height: 172px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 35px;
+  background-image: url("assets/images/bg-sidebar-mobile.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.step-selector-container {
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.step-item-container {
+  display: flex;
+}
+
+.step-info-container {
+  display: none;
+}
+
+.select-icon {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  align-items: center;
+  width: 35px;
+  height: 35px;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.select-icon.active,
+.select-icon:not(:disabled):hover,
+.select-icon:not(:disabled):active {
+  background: var(--Blue-200);
+  border: 1px solid var(--Blue-200);
+  color: var(--Purple-600);
+}
+
+.select-icon:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+
+
+/* ==========================================================================
+   5. COMPONENTS - FORMS & BUTTONS
+   ========================================================================== */
+form.person-details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: -4.5rem auto 0 auto;
+  width: 90%;
+  background: var(--Form-Bg);
+  border-radius: 10px;
+  padding: 2rem 1.5rem;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 10px 24px -12px rgba(0,0,0,0.22);
+}
+
+label {
+  font-size: 0.8125rem;
+  color: var(--Label-Title);
+  font-weight: 500;
+}
+
+
+input {
+  border: none;
+  outline: 1px solid var(--Input-Border);
+  border-radius: 4px;
+  margin-top: 4px;
+  transition: outline 0.3s ease-in;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  width: 100%;
+  padding: 12px;
+}
+
+::placeholder {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--Placeholder-Txt);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  padding: 1rem 24px;
+  background: var(--White);
+  margin: 2rem auto 0 auto;
+  z-index: 100;
+}
+
+.next-step-btn {
+  background: var(--Next-Step-Btn);
+  color:var(--Blue-100);
+  padding: 12px 15px;
+  border-radius: 4px;
+  border: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: auto;
+}
+.next-step-btn:hover{
+  background: var(--Next-Step-Btn-Hover);
+}
+
+.go-back-btn {
+  background: transparent;
+  border: none;
+  color: var(--GoBack-Btn);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+
+.go-back-btn:hover,
+.go-back-btn:active {
+  color: var(--GoBack-Btn-Active);
+}
+
+.confirm-btn {
+  background: var(--Confirm-Btn);
+  color: var(--Blue-100);
+  padding: 12px 20px;
+  border-radius: 4px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   6. COMPONENTS - STEP CONTENT & PLANS
+   ========================================================================== */
+   
+.step-1-content {
+  /* display: none; */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step-2-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.plans-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-item-custom,
+.addon-item {
+  border: 1px solid var(--Purple-200);
+  display: flex;
+  border-radius: 10px;
+  padding: 1rem;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.step-3-content{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left:3px;
+}
+
+.addon-description {
+  font-weight: 300;
+  font-size: 0.75rem;
+}
+
+
+/* Push price to right */
+.addon-text-container {
+  flex-grow: 1; 
+}
+
+.addon-title{
+  color: var(--Label-Title);
+  font-size: 0.875rem;
+}
+
+.addon-cost {
+  color: var(--Purple-600);
+}
+
+
+/*---------- checbox ----------- */
+
+/*Hide default browser checkbox */
+.addon-checkbox {
+  display: none;
+}
+
+/* Style custom checkmark box */
+.checkmark {
+  width: 20px; 
+  height: 20px;
+  flex-shrink: 0; 
+  border-radius: 4px;
+  border: 1px solid var(--Input-Border);
+  background-color: white;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* Checked state - adjacent sibling selector  */
+.addon-checkbox:checked + .checkmark {
+  background-color: var(--Checkbox-Bg);
+  border-color:var(--Checkbox-Bg);
+  background-image: url("assets/images/icon-checkmark.svg");
+}
+
+/* Highlight whole box when checked or hovered */
+.addon-item:hover,
+.addon-item:has(.addon-checkbox:checked) {
+  background: var(--Select-Active);
+  border: 1px solid var(--Select-Active-Border);
+}
+
+/* ================================================================= */
+
+
+.plan-item-custom:hover,
+input[name="plan-costs"]:checked + .plan-item-custom {
+ background:var(--Select-Active);
+ border: 1px solid var(--Select-Active-Border);
+}
+
+
+/* --- step 4: summary --- */
+.step-4-content{
+display: flex;
+flex-direction: column;
+gap: 1rem;
+}
+
+
+.plan-summary  {
+  display: flex;
+  flex-direction: column;
+  background:var(--Blue-100);
+  width: 100%;
+  gap: 1rem;
+  border-radius: 8px;
+  padding: 25px 20px;
+}
+
+.plan-container {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--Purple-200);
+  padding-bottom: 20px;
+  width: 100%;
+}
+
+.plan-name {
+  color: var(--Heading);
+  font-size: 1rem;
+
+}
+.plan-name::first-letter {
+  text-transform: uppercase;
+}
+
+.plan-price {
+  font-weight: 700;
+  color: var(--Blue-950);
+}
+
+.plan-name-change-btn-group {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ gap: 6px;
+}
+
+.change-btn {
+  background: transparent;
+  border: none;
+  color: var(--Grey-500);
+  font-size:0.875rem;
+  text-decoration: underline;
+  line-height: 11px;
+  cursor: pointer; 
+  transition: color 0.2s ease;
+}
+
+.change-btn:hover {
+  color: var(--ChangeBtn-Active);
+  font-weight: 500;
+}
+
+.addon-container {
+   display: flex;
+   justify-content: space-between;
+}
+
+.addon-name,
+.total-title {
+  font-size: 0.9375rem;
+  color:var(--Grey-500) ;
+}
+
+.addon-price{
+  color:var(--Addon-Price);
+   font-size: 0.9375rem;
+   font-weight: 500;
+}
+
+.total-price {
+  font-weight: 700;
+  color: var(--Purple-600);
+}
+
+.total-container {
+   display:flex;
+   justify-content: space-between;
+}
+
+.total-summary-container{
+ padding: 10px 20px 0 20px;
+}
+
+
+.step-5-content {
+ display: flex;
+ flex-direction: column;
+ width: 100%;
+ gap: 1rem;
+ align-items: center;
+ text-align: center;
+ padding: 50px 0;
+}
+
+.step-5-content > img {
+  width: 60px;
+}
+
+.thanks-text {
+  min-width: 300px;
+}
+/* ==========================================================================
+   7. COMPONENTS - TOGGLE SWITCH
+   ========================================================================== */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+  background: var(--Toggle-Container-Bg);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 34px;
+  background: var(--Slider-Bg);
+  transition: .4s;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 12px;
+  width: 12px;
+  left: 4px;
+  bottom: 4px;
+  border-radius: 50%;
+  background: var(--White);
+  transition: .4s;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES
+   ========================================================================== */
+
+/* Mid-range Mobile/Tablet tweak */
+@media screen and (31.25rem <= width <= 46.875rem) {
+  form.person-details-form {
+    width: 75%;
+  }
+
+.step-description {
+  width: 100%;
+  max-width: 450px;
+}
+  
+}
+
+/* Tablet / Small Desktop Breakpoint */
+@media screen and (min-width: 46.9375rem) {
+  body {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+  }
+
+  main {
+    display: flex;
+    padding: 1rem;
+    background: var(--White);
+    border-radius: 20px;
+    align-items: stretch;
+    margin: 2rem auto;
+    max-width: 950px;
+    width: clamp(710px, 90vw, 950px);
+    min-height: 590px;
+    gap: 2rem;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.22);
+  }
+
+  .sidebar-img-container {
+    width: 370px;
+    height: auto;
+    background-image: url("assets/images/bg-sidebar-desktop.svg");
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 2.5rem 2rem;
+  }
+
+  .step-selector-container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .step-description {
+   max-width: 450px;
+ }
+
+  .step-item-container {
+    display: flex;
+    text-transform: uppercase;
+    gap: 1rem;
+    line-height: 1.2;
+    align-items: center;
+  }
+
+  .step-info-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-number {
+    font-size: 0.75rem;
+    color: var(--Blue-300);
+    font-weight: 400;
+  }
+
+  .step-title {
+    font-size: 0.875rem;
+    color: var(--White);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  form.person-details-form {
+    margin: 0;
+    padding: 3rem clamp(1.5rem, 4vw, 3rem);
+    width: 100%;
+    box-shadow: none;
+  }
+
+  input {
+    max-width: 100%;
+  }
+
+  .form-footer {
+    position: static;
+    padding: 1rem 0 0 0;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  h2 {
+  margin-top: 1rem;
+  font-size: 1.8rem;
+  color: var(--Heading);
+ }
+  .step-5-content {
+    margin-top: 4rem;
+  }
+
+  .step-5-content > img {
+   width: 80px;
+ }
+ 
+}
+
+/* Large Desktop Breakpoint */
+@media screen and (min-width: 68.75rem) {
+  main {
+    gap: 3rem;
+  }
+
+  p.form-text {
+    max-width: 460px;
+  }
+
+  h1.form-title {
+    font-size: 2rem;
+  }
+
+  form.person-details-form {
+    padding: 3rem;
+  }
+
+ input[type="text"],
+ input[type="email"],
+ input[type="tel"] {
+    max-width: 560px;
+    padding: 14px;
+  }
+
+  .form-footer {
+    display: flex;
+    max-width: 550px;
+    margin-left: 0;
+  }
+
+  .toggle-container {
+    max-width: 450px;
+  }
+
+  .sidebar-img-container {
+    width: 410px;
+  }
+
+  .plans-container {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .plan-item {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .plan-item-custom {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 30px;
+    width: 100%;
+    height: 100%;  
+  }
+
+  .step-5-content {
+    margin-top: 4rem;
+  }
+
+ h2 {
+  font-size: 2rem;
+  }
+
+}

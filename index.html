@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+  
+
+  <title>Frontend Mentor | Multi-step form</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+
+</head>
+<body>
+
+  <main>
+
+  <!-- Sidebar start -->
+  <aside class="sidebar-img-container">
+    
+    <div class="step-selector-container">
+
+      <div class="step-item-container"> 
+      <button type="button" class="select-icon" data-step="1">1 </button>
+
+      <div class="step-info-container">
+         <span class="step-number">Step 1</span>
+         <span class="step-title"> Your info</span> 
+      </div>
+     </div>
+
+      
+      <div class="step-item-container"> 
+      <button type="button" class="select-icon" data-step="2">2 </button>
+
+      <div class="step-info-container">
+         <span class="step-number">Step 2</span>
+         <span class="step-title"> Select plan</span> 
+      </div>
+     </div>
+
+      
+      <div class="step-item-container"> 
+      <button type="button" class="select-icon" data-step="3">3 </button>
+
+      <div class="step-info-container">
+         <span class="step-number">Step 3</span>
+         <span class="step-title"> Add-ons</span> 
+      </div>
+     </div>
+
+     
+      <div class="step-item-container"> 
+      <button type="button" class="select-icon" data-step="4">4 </button>
+
+      <div class="step-info-container">
+         <span class="step-number">Step 4</span>
+         <span class="step-title"> Summary</span> 
+      </div>
+     </div>
+
+    </div>
+
+  </aside>
+  <!-- Sidebar end -->
+
+
+  <form action="" class="person-details-form" novalidate> 
+    
+  <!-- Step 1 start -->
+  <div class="step-1-content">  
+     <h1 class="form-title">Personal info </h1>
+       <p class="step-description">Please provide your name, email address, and phone number.</p>
+
+        <div class="field-group"> 
+          <div class="label-header"> 
+            
+            <label for="name">Name</label> 
+            <span id="name-error" class="error-msg" aria-live="polite"></span>
+            
+          </div>
+            <input type="text"
+              id="name" 
+              name="name"
+              placeholder= "e.g. Stephen King"
+              aria-required="true"
+              aria-describedby="name-error">
+          </div>  
+  
+  
+          <div class="field-group"> 
+            <div class="label-header">
+                
+              <label for="email"> Email Address</label>
+              <span id="email-error" class="error-msg" aria-live="polite"></span>
+              
+            </div>
+              <input type="email" 
+                id="email"
+                name="email"
+                placeholder="e.g. stephenking@lorem.com"
+                aria-required="true"
+            
+                aria-describedby="email-error">
+          </div>    
+        
+
+            <div class="field-group"> 
+              <div class="label-header">
+                  
+                <label for="phone-number">Phone Number</label>
+                <span id="phone-number-error" class="error-msg" aria-live="polite"></span>
+                </div>
+                <input type="tel" 
+                  id="phone-number"
+                  name="phone-number"
+                  placeholder="e.g. +1 234 567 890" 
+                  aria-required="true"
+                  aria-describedby="phone-number-error">
+            </div>    
+            <!--  -->
+      </div>
+      <!-- Step 1 end -->
+
+
+  <!-- Step 2 monthly start -->
+  <div class="step-2-content hidden"> 
+          
+          <h1 class="form-title"> Select your plan</h1> 
+          <p class="step-description">  You have the option of monthly or yearly billing. </p>
+
+      <fieldset class="plans-fieldset"> 
+        <legend class="sr-only">Subscription Plans</legend>
+
+      <div class="plans-container"> 
+
+               <!--Arcade -->
+               <label class="plan-item">
+                   <input type="radio" name="plan-costs" value="arcade" checked class="sr-only">
+                  <span class="plan-item-custom"> 
+                      <img src="assets/images/icon-arcade.svg" alt="" class="plan-icon">
+                        <span class="plan-text-container"> 
+                         <span class="plan-title"> Arcade</span>
+                         <span class="plan-cost" data-monthly="$9/mo" data-yearly="$90/yr"> $9/mo  </span> 
+                         <span class="yearly-bonus invisible-bonus">2 months free</span>
+                        </span>
+                     </span>    
+                </label>
+
+               <!-- Advanced -->
+                  <label class="plan-item">
+                   <input type="radio" name="plan-costs" value="advanced"  class="sr-only">
+                    <span class="plan-item-custom"> 
+                      <img src="assets/images/icon-advanced.svg" alt="" class="plan-icon">
+                        <span class="plan-text-container"> 
+                          <span class="plan-title"> Advanced</span>
+                          <span class="plan-cost" data-monthly="$12/mo" data-yearly="$120/yr"> $12/mo  </span> 
+                          <span class="yearly-bonus invisible-bonus">2 months free</span>
+                        </span>
+                     </span>    
+                </label>
+ 
+
+               <!-- Pro -->
+                  <label class="plan-item">
+                   <input type="radio" name="plan-costs" value="pro"  class="sr-only">
+                    <span class="plan-item-custom"> 
+                     <img src="assets/images/icon-pro.svg" alt="" class="plan-icon">
+                        <span class="plan-text-container"> 
+                          <span class="plan-title"> Pro</span>
+                          <span class="plan-cost" data-monthly="$15/mo" data-yearly="$150/yr"> $15/mo  </span> 
+                          <span class="yearly-bonus invisible-bonus">2 months free</span>
+                        </span>
+                     </span>    
+                  </label>  
+        </div>
+      
+
+      <!-- monthly-yearly toggle -->
+      <div class="toggle-container">
+        <span id="monthly-label" class="toggle-label active">Monthly</span>
+           <label class="switch">
+             <input type="checkbox"  id="plan-toggle" aria-label="toggle monthly to yearly">
+             <span class="slider round"></span>
+           </label>
+        <span id="yearly-label" class="toggle-label">Yearly</span>
+      </div>
+
+    </fieldset> 
+  </div>
+    <!-- step 2 end-->
+
+         
+   <!-- Step 3 start -->
+   <div class="step-3-content hidden">
+
+
+      <h2 class="form-title">Pick add-ons</h2> 
+      <p class="step-description">Add-ons help enhance your gaming experience.</p>
+
+  <fieldset class="addons-fieldset"> 
+    <legend class="sr-only">Available Add-ons</legend>
+
+   <label class="addon-item">
+      <input type="checkbox" name="addons" value="online-service" class="addon-checkbox">
+       <span class="checkmark"></span>
+
+      <span class="addon-text-container"> 
+        <span class="addon-title">Online service</span>
+        <span class ="addon-description">Access to multiplayer games</span> 
+      </span>
+     
+      <span class="addon-cost" data-monthly="+$1/mo" data-yearly="+$10/yr">+$10/yr</span>
+    </label>
+
+       <label class="addon-item">
+      <input type="checkbox" name="addons" value="larger-storage" class="addon-checkbox">
+       <span class="checkmark"></span>
+
+      <span class="addon-text-container"> 
+        <span class="addon-title"> Larger storage</span>
+        <span class="addon-description"> Extra 1TB of cloud save</span> 
+      </span>
+     
+      <span class="addon-cost" data-monthly="+$1/mo" data-yearly="+$20/yr">+$20/yr</span>
+    </label>
+
+        <label class="addon-item">
+      <input type="checkbox" name="addons" value="custom-profile" class="addon-checkbox">
+      <span class="checkmark"></span>
+
+      <span class="addon-text-container"> 
+        <span class="addon-title">Customizable Profile</span>
+        <span class="addon-description"> Extra 1TB of cloud save</span> 
+      </span>
+     
+      <span class="addon-cost" data-monthly="+$2/mo" data-yearly="+$20/yr">+$20/yr</span>
+    </label>
+   
+   </fieldset>   
+  </div>
+  <!-- Step 3 end -->
+
+   
+    <!-- Step 4  start -->
+   <div class="step-4-content hidden">
+
+     <h2 class="form-title"> Finishing up</h2> 
+     <p class="step-description"> Double-check everything looks OK before confirming.</p>
+     
+      <div class="plan-summary">
+          <div class="summary-list"></div>
+      </div>
+
+         <div class="total-summary-container"></div>   
+      </div>
+      <!-- Step 4 end -->
+    
+    <!-- Step 5  start -->
+    <div class="step-5-content hidden">
+      
+      
+      <img src="assets/images/icon-thank-you.svg" alt="">
+        <h2 class="form-title">Thank you!</h2> 
+         <p class="step-description thanks-text">  Thanks for confirming your subscription! 
+          We hope you have fun using our platform. If you ever need support, please feel free 
+          to email us at support@loremgaming.com.</p>
+
+    </div>
+    <!-- Step 5 end -->
+
+   <div class="form-footer"> 
+
+    <button type="button" class="go-back-btn hidden">Go Back</button> 
+    <button type="button" class="next-step-btn">  Next Step</button>
+
+    <button type="submit" class="confirm-btn hidden">  Confirm</button>
+
+   </div>
+
+   </form>
+ </main>
+
+  </body>
+</html>
